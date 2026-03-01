@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Pwani Teal - Ocean-inspired primary palette */
+    --color-pwani-50: oklch(0.984 0.014 180.72);
+    --color-pwani-100: oklch(0.953 0.051 180.80);
+    --color-pwani-200: oklch(0.910 0.096 180.43);
+    --color-pwani-300: oklch(0.855 0.138 181.07);
+    --color-pwani-400: oklch(0.777 0.152 181.91);
+    --color-pwani-500: oklch(0.704 0.140 182.50);
+    --color-pwani-600: oklch(0.600 0.118 184.70);
+    --color-pwani-700: oklch(0.511 0.096 186.39);
+    --color-pwani-800: oklch(0.437 0.078 188.22);
+    --color-pwani-900: oklch(0.386 0.063 188.42);
+    --color-pwani-950: oklch(0.277 0.046 192.52);
+
+    /* Sand accent colors - warm beach tones */
+    --color-sand-50: oklch(0.985 0.001 106.42);
+    --color-sand-100: oklch(0.970 0.001 106.42);
+    --color-sand-200: oklch(0.923 0.003 48.72);
+    --color-sand-300: oklch(0.869 0.005 56.37);
+    --color-sand-400: oklch(0.709 0.010 56.26);
+    --color-sand-500: oklch(0.553 0.013 58.07);
+    --color-sand-600: oklch(0.444 0.011 73.64);
+    --color-sand-700: oklch(0.374 0.010 67.56);
+    --color-sand-800: oklch(0.268 0.007 34.30);
+    --color-sand-900: oklch(0.216 0.006 56.04);
+    --color-sand-950: oklch(0.147 0.004 49.25);
+}
