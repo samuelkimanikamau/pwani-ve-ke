@@ -24,9 +24,9 @@ class BusinessResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
 
-    protected static \UnitEnum|string|null $navigationGroup = 'BUSINESS & ECONOMY';
+    protected static \UnitEnum|string|null $navigationGroup = 'Explore';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $recordTitleAttribute = 'name';
 

@@ -2,15 +2,21 @@
 
 namespace App\Filament\Resources\Events\Tables;
 
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 
@@ -19,72 +25,82 @@ class EventsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('starts_at', 'desc')
             ->columns([
+                ImageColumn::make('image')
+                    ->circular()
+                    ->defaultImageUrl(fn () => 'https://ui-avatars.com/api/?name=E&background=0d9488&color=fff')
+                    ->size(40),
                 TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable()
+                    ->weight('bold')
+                    ->wrap(),
                 TextColumn::make('county.name')
-                    ->searchable(),
-                TextColumn::make('category.name')
-                    ->searchable(),
-                TextColumn::make('venue')
-                    ->searchable(),
-                TextColumn::make('address')
-                    ->searchable(),
-                TextColumn::make('latitude')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('longitude')
-                    ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->badge()
+                    ->color('gray'),
                 TextColumn::make('starts_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('ends_at')
-                    ->dateTime()
-                    ->sortable(),
+                    ->dateTime('M d, Y H:i')
+                    ->sortable()
+                    ->label('Starts'),
+                TextColumn::make('venue')
+                    ->limit(30)
+                    ->toggleable(),
                 IconColumn::make('is_free')
-                    ->boolean(),
+                    ->boolean()
+                    ->label('Free'),
                 TextColumn::make('ticket_price')
-                    ->money()
-                    ->sortable(),
-                TextColumn::make('ticket_url')
-                    ->searchable(),
-                TextColumn::make('organizer')
-                    ->searchable(),
-                TextColumn::make('organizer_phone')
-                    ->searchable(),
-                TextColumn::make('organizer_email')
-                    ->searchable(),
-                ImageColumn::make('image'),
-                IconColumn::make('is_featured')
-                    ->boolean(),
-                IconColumn::make('is_recurring')
-                    ->boolean(),
-                TextColumn::make('recurrence_rule')
-                    ->searchable(),
+                    ->money('KES')
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('status')
-                    ->searchable(),
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'published' => 'success',
+                        'pending' => 'warning',
+                        'draft' => 'gray',
+                        default => 'gray',
+                    }),
+                IconColumn::make('is_featured')
+                    ->boolean()
+                    ->label('Featured')
+                    ->toggleable(),
+                TextColumn::make('organizer')
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('category.name')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('deleted_at')
-                    ->dateTime()
+                    ->dateTime('M d, Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                SelectFilter::make('county')
+                    ->relationship('county', 'name'),
+                SelectFilter::make('category')
+                    ->relationship('category', 'name'),
+                SelectFilter::make('status')
+                    ->options([
+                        'draft' => 'Draft',
+                        'pending' => 'Pending',
+                        'published' => 'Published',
+                    ]),
+                TernaryFilter::make('is_free')
+                    ->label('Free Events'),
+                TernaryFilter::make('is_featured')
+                    ->label('Featured'),
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    DeleteAction::make(),
+                    ForceDeleteAction::make(),
+                    RestoreAction::make(),
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

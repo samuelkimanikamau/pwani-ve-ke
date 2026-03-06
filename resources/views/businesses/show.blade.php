@@ -1,4 +1,24 @@
-<x-layouts.app :title="$business->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'LocalBusiness',
+    'name' => $business->name,
+    'description' => Str::limit($business->description ?? '', 200),
+    'url' => route('businesses.show', $business),
+    'image' => $business->image_url,
+    'telephone' => $business->phone ?? null,
+    'email' => $business->email ?? null,
+    'address' => $business->county ? ['@type' => 'PostalAddress', 'streetAddress' => $business->address ?? '', 'addressRegion' => $business->county->name, 'addressCountry' => 'KE'] : null,
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$business->name . ($business->county ? ' - ' . $business->county->name : '')"
+    :metaDescription="Str::limit($business->description ?? $business->content, 160)"
+    :ogImage="$business->image_url"
+    ogType="business.business"
+    :jsonLd="$seoJsonLd"
+>
     <!-- Hero Image -->
     <section class="relative h-64 bg-slate-200 sm:h-80 lg:h-96">
         @if($business->image_url)

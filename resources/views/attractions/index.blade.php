@@ -1,4 +1,4 @@
-<x-layouts.app title="Attractions">
+<x-layouts.app title="Attractions in Coastal Kenya" metaDescription="Explore top attractions across Kenya's six coastal counties. Discover beaches, historical sites, national parks, marine reserves, and cultural landmarks in Mombasa, Kwale, Kilifi, Tana River, Lamu, and Taita Taveta.">
     {{-- Hero Section --}}
     <section class="bg-gradient-to-br from-teal-700 to-teal-900 py-16 text-white">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -64,7 +64,7 @@ class CountySeeder extends Seeder
                 'population' => 143920,
                 'latitude' => -2.2717,
                 'longitude' => 40.9020,
-                'image' => 'https://images.unsplash.com/photo-1585576446583-0655ca44f37b?w=800&q=80',
+                'image' => 'https://images.unsplash.com/photo-1711802536772-0ef59886bc1b?w=800&q=80',
             ],
             [
                 'name' => 'Taita Taveta',

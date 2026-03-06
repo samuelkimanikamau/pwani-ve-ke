@@ -1,4 +1,26 @@
-<x-layouts.app :title="$event->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'Event',
+    'name' => $event->name,
+    'description' => Str::limit($event->description ?? '', 200),
+    'url' => route('events.show', $event),
+    'image' => $event->image_url,
+    'startDate' => $event->starts_at?->toIso8601String(),
+    'endDate' => $event->ends_at?->toIso8601String(),
+    'location' => ['@type' => 'Place', 'name' => $event->venue ?? ($event->county?->name ?? 'Coastal Kenya'), 'address' => $event->county ? ['@type' => 'PostalAddress', 'addressRegion' => $event->county->name, 'addressCountry' => 'KE'] : null],
+    'isAccessibleForFree' => (bool) $event->is_free,
+    'eventStatus' => 'https://schema.org/EventScheduled',
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$event->name . ($event->county ? ' - ' . $event->county->name : '')"
+    :metaDescription="Str::limit($event->description ?? $event->content, 160)"
+    :ogImage="$event->image_url"
+    ogType="event"
+    :jsonLd="$seoJsonLd"
+>
     {{-- Breadcrumbs --}}
     <div class="border-b border-slate-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">

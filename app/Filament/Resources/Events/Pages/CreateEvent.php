@@ -2,10 +2,19 @@
 
 namespace App\Filament\Resources\Events\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Events\EventResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateEvent extends CreateRecord
 {
     protected static string $resource = EventResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            AiGenerateContentAction::make()
+                ->resourceType('event'),
+        ];
+    }
 }

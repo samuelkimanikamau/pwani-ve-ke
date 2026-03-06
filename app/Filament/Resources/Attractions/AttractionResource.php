@@ -24,7 +24,7 @@ class AttractionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
 
-    protected static \UnitEnum|string|null $navigationGroup = 'TOURISM';
+    protected static \UnitEnum|string|null $navigationGroup = 'Explore';
 
     protected static ?int $navigationSort = 1;
 

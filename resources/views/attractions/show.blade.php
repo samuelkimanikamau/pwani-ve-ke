@@ -1,4 +1,24 @@
-<x-layouts.app :title="$attraction->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'TouristAttraction',
+    'name' => $attraction->name,
+    'description' => Str::limit($attraction->description ?? '', 200),
+    'url' => route('attractions.show', $attraction),
+    'image' => $attraction->image_url,
+    'address' => $attraction->county ? ['@type' => 'PostalAddress', 'addressRegion' => $attraction->county->name, 'addressCountry' => 'KE'] : null,
+    'geo' => $attraction->latitude ? ['@type' => 'GeoCoordinates', 'latitude' => $attraction->latitude, 'longitude' => $attraction->longitude] : null,
+    'isAccessibleForFree' => $attraction->entry_fee ? false : true,
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$attraction->name . ($attraction->county ? ' - ' . $attraction->county->name : '')"
+    :metaDescription="Str::limit($attraction->description ?? $attraction->content, 160)"
+    :ogImage="$attraction->image_url"
+    ogType="place"
+    :jsonLd="$seoJsonLd"
+>
     {{-- Breadcrumbs --}}
     <div class="border-b border-slate-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">

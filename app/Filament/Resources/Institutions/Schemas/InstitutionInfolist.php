@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Institutions\Schemas;
 
-use App\Models\Institution;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class InstitutionInfolist
@@ -14,46 +15,94 @@ class InstitutionInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
-                TextEntry::make('slug'),
-                TextEntry::make('county.name')
-                    ->label('County'),
-                TextEntry::make('category.name')
-                    ->label('Category')
-                    ->placeholder('-'),
-                TextEntry::make('type'),
-                TextEntry::make('description')
-                    ->placeholder('-')
-                    ->columnSpanFull(),
-                TextEntry::make('address')
-                    ->placeholder('-'),
-                TextEntry::make('latitude')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('longitude')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('phone')
-                    ->placeholder('-'),
-                TextEntry::make('email')
-                    ->label('Email address')
-                    ->placeholder('-'),
-                TextEntry::make('website')
-                    ->placeholder('-'),
-                ImageEntry::make('image')
-                    ->placeholder('-'),
-                TextEntry::make('status'),
-                IconEntry::make('is_verified')
-                    ->boolean(),
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('deleted_at')
-                    ->dateTime()
-                    ->visible(fn (Institution $record): bool => $record->trashed()),
+                // Hero Area
+                Grid::make(2)->columnSpanFull()->schema([
+                    Section::make('Quick Facts')
+                        ->icon('heroicon-o-bolt')
+                        ->compact()
+                        ->columnSpan(1)
+                        ->columns(2)
+                        ->schema([
+                            TextEntry::make('name')
+                                ->weight('bold')
+                                ->size('lg'),
+                            TextEntry::make('slug')
+                                ->copyable()
+                                ->color('gray'),
+                            TextEntry::make('county.name')
+                                ->label('County')
+                                ->badge()
+                                ->color('gray'),
+                            TextEntry::make('category.name')
+                                ->label('Category')
+                                ->placeholder('-'),
+                            TextEntry::make('type')
+                                ->badge()
+                                ->color(fn (string $state): string => match ($state) {
+                                    'university' => 'purple',
+                                    'school' => 'info',
+                                    'tvet' => 'warning',
+                                    'hospital' => 'danger',
+                                    'library' => 'success',
+                                    'museum' => 'gray',
+                                    default => 'gray',
+                                })
+                                ->formatStateUsing(fn (string $state) => strtoupper($state === 'tvet' ? $state : ucfirst($state))),
+                            TextEntry::make('status')
+                                ->badge()
+                                ->color(fn (string $state): string => match ($state) {
+                                    'published' => 'success',
+                                    'pending' => 'warning',
+                                    default => 'gray',
+                                }),
+                            IconEntry::make('is_verified')
+                                ->boolean()
+                                ->label('Verified'),
+                        ]),
+
+                    Section::make()
+                        ->columnSpan(1)
+                        ->schema([
+                            ImageEntry::make('image')
+                                ->hiddenLabel()
+                                ->height(300)
+                                ->columnSpanFull(),
+                        ]),
+                ]),
+
+                // About
+                Section::make('About')
+                    ->icon('heroicon-o-document-text')
+                    ->columnSpanFull()
+                    ->schema([
+                        TextEntry::make('description')
+                            ->hiddenLabel()
+                            ->placeholder('-')
+                            ->columnSpanFull(),
+                    ]),
+
+                // Location & Contact
+                Section::make('Location & Contact')
+                    ->icon('heroicon-o-map-pin')
+                    ->columnSpanFull()
+                    ->columns(4)
+                    ->schema([
+                        TextEntry::make('address')
+                            ->placeholder('-')
+                            ->columnSpanFull(),
+                        TextEntry::make('phone')
+                            ->copyable()
+                            ->placeholder('-'),
+                        TextEntry::make('email')
+                            ->copyable()
+                            ->placeholder('-'),
+                        TextEntry::make('website')
+                            ->url(fn ($state) => $state)
+                            ->openUrlInNewTab()
+                            ->placeholder('-'),
+                        TextEntry::make('latitude')->placeholder('-'),
+                        TextEntry::make('longitude')->placeholder('-'),
+                    ]),
             ]);
     }
 }

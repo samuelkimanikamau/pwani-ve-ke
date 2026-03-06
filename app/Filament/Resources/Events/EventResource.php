@@ -24,9 +24,9 @@ class EventResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static \UnitEnum|string|null $navigationGroup = 'TOURISM';
+    protected static \UnitEnum|string|null $navigationGroup = 'Explore';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
 

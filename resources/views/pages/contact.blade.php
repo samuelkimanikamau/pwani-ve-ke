@@ -1,4 +1,4 @@
-<x-layouts.app title="Contact">
+<x-layouts.app title="Contact Us" metaDescription="Get in touch with the Discover Pwani team. Contact us for tourism inquiries, business listings, partnerships, or general questions about Kenya's coastal region.">
     <x-hero title="Contact Us" subtitle="We'd love to hear from you. Get in touch with the Discover Pwani team." />
 
     <x-breadcrumbs :items="[['label' => 'Contact']]" />

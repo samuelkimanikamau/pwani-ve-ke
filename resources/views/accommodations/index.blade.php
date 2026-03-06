@@ -1,4 +1,4 @@
-<x-layouts.app title="Accommodations">
+<x-layouts.app title="Accommodations on Kenya's Coast" metaDescription="Find the perfect place to stay along Kenya's Indian Ocean coast. Browse hotels, resorts, lodges, guesthouses, and eco-lodges across Mombasa, Diani, Watamu, Lamu, and more.">
     {{-- Hero Section --}}
     <section class="bg-gradient-to-br from-teal-700 to-teal-900 py-16 text-white">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

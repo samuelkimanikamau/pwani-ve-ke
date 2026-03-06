@@ -70,7 +70,7 @@ class InstitutionSeeder extends Seeder
                 'phone' => '+254 41 2222822',
                 'email' => 'info@swahilipothub.co.ke',
                 'website' => 'https://www.swahilipothub.co.ke',
-                'image' => 'https://images.unsplash.com/photo-1523050854058-8df90110c476?w=800&q=80',
+                'image' => 'https://images.unsplash.com/photo-1549380883-4dd936bbc0fa?w=800&q=80',
                 'is_verified' => false,
             ],
 
@@ -103,7 +103,7 @@ class InstitutionSeeder extends Seeder
                 'phone' => '+254 701 111470',
                 'email' => 'info@mati.ac.ke',
                 'website' => 'https://www.mati.ac.ke',
-                'image' => 'https://images.unsplash.com/photo-1581092160607-ee67df30b5a0?w=800&q=80',
+                'image' => 'https://images.unsplash.com/photo-1637148734636-906c24feeb55?w=800&q=80',
                 'is_verified' => true,
             ],
             [
@@ -133,7 +133,7 @@ class InstitutionSeeder extends Seeder
                 'phone' => '+254 722 456789',
                 'email' => 'info@lamutvet.ac.ke',
                 'website' => null,
-                'image' => 'https://images.unsplash.com/photo-1581092160607-ee67df30b5a0?w=800&q=80',
+                'image' => 'https://images.unsplash.com/photo-1637148734636-906c24feeb55?w=800&q=80',
                 'is_verified' => true,
             ],
             [

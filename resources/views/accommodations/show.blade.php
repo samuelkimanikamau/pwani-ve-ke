@@ -1,4 +1,24 @@
-<x-layouts.app :title="$accommodation->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'LodgingBusiness',
+    'name' => $accommodation->name,
+    'description' => Str::limit($accommodation->description ?? '', 200),
+    'url' => route('accommodations.show', $accommodation),
+    'image' => $accommodation->image_url,
+    'starRating' => $accommodation->star_rating ? ['@type' => 'Rating', 'ratingValue' => $accommodation->star_rating] : null,
+    'priceRange' => $accommodation->price_from ? 'KES ' . number_format($accommodation->price_from) . ' - ' . number_format($accommodation->price_to) : null,
+    'address' => $accommodation->county ? ['@type' => 'PostalAddress', 'addressRegion' => $accommodation->county->name, 'addressCountry' => 'KE'] : null,
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$accommodation->name . ($accommodation->county ? ' - ' . $accommodation->county->name : '')"
+    :metaDescription="Str::limit($accommodation->description ?? $accommodation->content, 160)"
+    :ogImage="$accommodation->image_url"
+    ogType="hotel"
+    :jsonLd="$seoJsonLd"
+>
     {{-- Breadcrumbs --}}
     <div class="border-b border-slate-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">

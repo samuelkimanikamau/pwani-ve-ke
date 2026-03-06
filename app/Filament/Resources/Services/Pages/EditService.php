@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Services\ServiceResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditService extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('service'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

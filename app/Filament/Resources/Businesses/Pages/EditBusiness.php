@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Businesses\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Businesses\BusinessResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditBusiness extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('business'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

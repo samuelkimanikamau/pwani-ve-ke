@@ -1,4 +1,20 @@
-<x-layouts.app :title="$service->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'GovernmentService',
+    'name' => $service->name,
+    'description' => Str::limit($service->description ?? '', 200),
+    'url' => route('services.show', $service),
+    'serviceType' => $service->type ?? 'Government Service',
+    'areaServed' => $service->county ? ['@type' => 'Place', 'name' => $service->county->name . ' County'] : null,
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$service->name . ($service->county ? ' - ' . $service->county->name : '')"
+    :metaDescription="Str::limit($service->description ?? $service->content, 160)"
+    :jsonLd="$seoJsonLd"
+>
     @php
         $typeLabels = [
             'county_government' => 'County Government',

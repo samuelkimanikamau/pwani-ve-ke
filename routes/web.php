@@ -11,10 +11,15 @@ use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TripPlannerController;
 use Illuminate\Support\Facades\Route;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Counties
 Route::get('/counties', [CountyController::class, 'index'])->name('counties.index');
@@ -52,3 +57,7 @@ Route::get('/institutions/{institution:slug}', [InstitutionController::class, 's
 // Government Services
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
+
+// Trip Planner
+Route::get('/trip-planner', [TripPlannerController::class, 'index'])->name('trip-planner');
+Route::get('/trips/{trip:uuid}', [TripPlannerController::class, 'show'])->name('trips.show');

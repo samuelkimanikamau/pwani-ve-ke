@@ -1,4 +1,24 @@
-<x-layouts.app :title="$county->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'Place',
+    'name' => $county->name . ' County',
+    'description' => Str::limit($county->description ?? '', 200),
+    'url' => route('counties.show', $county),
+    'image' => $county->image_url,
+    'geo' => $county->latitude ? ['@type' => 'GeoCoordinates', 'latitude' => $county->latitude, 'longitude' => $county->longitude] : null,
+    'address' => ['@type' => 'PostalAddress', 'addressRegion' => $county->name, 'addressCountry' => 'KE'],
+    'containedInPlace' => ['@type' => 'Country', 'name' => 'Kenya'],
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+$countyMetaDesc = Str::limit($county->description, 160) ?: 'Explore ' . $county->name . ' County in coastal Kenya. Discover attractions, accommodations, events, and businesses.';
+@endphp
+
+<x-layouts.app
+    :title="$county->name . ' County - Coastal Kenya'"
+    :metaDescription="$countyMetaDesc"
+    :ogImage="$county->image_url"
+    :jsonLd="$seoJsonLd"
+>
     {{-- County Hero --}}
     <x-hero
         :title="$county->name"

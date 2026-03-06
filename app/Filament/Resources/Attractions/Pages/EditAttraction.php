@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Attractions\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Attractions\AttractionResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditAttraction extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('attraction'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

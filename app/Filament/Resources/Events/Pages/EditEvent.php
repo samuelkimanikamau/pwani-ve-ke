@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Events\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Events\EventResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditEvent extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('event'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

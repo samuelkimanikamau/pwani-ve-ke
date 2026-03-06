@@ -1,4 +1,26 @@
-<x-layouts.app :title="$article->title">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'Article',
+    'headline' => $article->title,
+    'description' => Str::limit($article->excerpt ?? '', 200),
+    'url' => route('articles.show', $article),
+    'image' => $article->image_url,
+    'datePublished' => $article->published_at?->toIso8601String(),
+    'dateModified' => $article->updated_at?->toIso8601String(),
+    'author' => $article->author ? ['@type' => 'Person', 'name' => $article->author->name] : null,
+    'publisher' => ['@type' => 'Organization', 'name' => 'Discover Pwani', 'url' => config('app.url')],
+    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('articles.show', $article)],
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$article->title"
+    :metaDescription="Str::limit($article->excerpt ?? $article->content, 160)"
+    :ogImage="$article->image_url"
+    ogType="article"
+    :jsonLd="$seoJsonLd"
+>
     <!-- Article Header -->
     <article>
         <!-- Featured Image -->

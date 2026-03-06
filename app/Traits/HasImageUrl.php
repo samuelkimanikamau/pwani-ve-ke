@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Storage;
 
 trait HasImageUrl
 {
-    public function getImageUrlAttribute(): ?string
+    public function getImageUrlAttribute(): string
     {
         return self::resolveImageUrl($this->image);
     }
@@ -18,10 +18,10 @@ trait HasImageUrl
         return array_map(fn ($path) => self::resolveImageUrl($path), $gallery);
     }
 
-    public static function resolveImageUrl(?string $path): ?string
+    public static function resolveImageUrl(?string $path): string
     {
         if (! $path) {
-            return null;
+            return asset('images/placeholder.svg');
         }
 
         if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {

@@ -1,4 +1,24 @@
-<x-layouts.app title="Home">
+@php
+$homeJsonLd = json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'WebSite',
+    'name' => 'Discover Pwani',
+    'url' => config('app.url'),
+    'description' => 'Explore Kenya\'s stunning coastal counties - attractions, accommodations, events, and businesses.',
+    'potentialAction' => [
+        '@type' => 'SearchAction',
+        'target' => ['@type' => 'EntryPoint', 'urlTemplate' => config('app.url') . '/search?q={search_term_string}'],
+        'query-input' => 'required name=search_term_string',
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    title="Explore Kenya's Coastal Paradise"
+    metaDescription="Discover the beauty, culture, and opportunities across Mombasa, Kwale, Kilifi, Tana River, Lamu, and Taita Taveta. Find attractions, accommodations, events, and businesses on Kenya's Indian Ocean coast."
+    ogType="website"
+    :jsonLd="$homeJsonLd"
+>
     {{-- Hero Section --}}
     <section class="relative overflow-hidden min-h-[520px] flex items-center">
         <div class="absolute inset-0 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-700"></div>
@@ -180,6 +200,49 @@
             </div>
         </section>
     @endif
+
+    {{-- AI Trip Planner CTA --}}
+    <section class="py-16 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-700 px-8 py-12 sm:px-12 sm:py-16">
+                <div class="absolute inset-0 opacity-10">
+                    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="ai-pattern" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1" fill="white"/></pattern></defs><rect width="100%" height="100%" fill="url(#ai-pattern)"/></svg>
+                </div>
+                <div class="relative flex flex-col lg:flex-row items-center gap-8">
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-1.5 mb-4">
+                            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                            <span class="text-sm font-medium text-teal-100">AI-Powered</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Plan Your Trip with AI</h2>
+                        <p class="mt-4 text-lg text-teal-100 max-w-xl">
+                            Tell us your preferences and our AI assistant will create a personalized day-by-day itinerary using real attractions, accommodations, and experiences from across the coast.
+                        </p>
+                        <ul class="mt-6 space-y-2">
+                            <li class="flex items-center gap-2 text-teal-200 text-sm">
+                                <svg class="w-5 h-5 text-teal-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                Personalized itineraries based on your interests
+                            </li>
+                            <li class="flex items-center gap-2 text-teal-200 text-sm">
+                                <svg class="w-5 h-5 text-teal-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                Real listings with booking links
+                            </li>
+                            <li class="flex items-center gap-2 text-teal-200 text-sm">
+                                <svg class="w-5 h-5 text-teal-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                Share your trip plans with friends
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="{{ route('trip-planner') }}" class="inline-flex items-center gap-3 bg-white text-teal-700 hover:bg-teal-50 font-bold px-8 py-4 rounded-xl transition-colors shadow-xl text-lg">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                            Start Planning
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{-- CTA Banner --}}
     <section class="py-16 bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600">

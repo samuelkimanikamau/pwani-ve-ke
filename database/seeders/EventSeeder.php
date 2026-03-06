@@ -174,7 +174,7 @@ class EventSeeder extends Seeder
                 'ticket_price' => 3000.00,
                 'organizer' => 'Kenya Triathlon Association',
                 'organizer_email' => 'info@kenyatriathlon.co.ke',
-                'image' => 'https://images.unsplash.com/photo-1461896836934-bd45ba8fcf9b?w=800&q=80',
+                'image' => 'https://images.unsplash.com/photo-1764670085286-55cd79507a72?w=800&q=80',
                 'is_featured' => false,
                 'is_recurring' => true,
                 'recurrence_rule' => 'YEARLY',
@@ -227,7 +227,7 @@ class EventSeeder extends Seeder
                 'image' => 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80',
                 'gallery' => [
                     'https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=800&q=80',
-                    'https://images.unsplash.com/photo-1461896836934-bd45ba8fcf9b?w=800&q=80',
+                    'https://images.unsplash.com/photo-1764670085286-55cd79507a72?w=800&q=80',
                     'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&q=80',
                 ],
                 'is_featured' => true,
@@ -503,7 +503,7 @@ class EventSeeder extends Seeder
                 'organizer_email' => 'info@tsavotrust.org',
                 'image' => 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&q=80',
                 'gallery' => [
-                    'https://images.unsplash.com/photo-1461896836934-bd45ba8fcf9b?w=800&q=80',
+                    'https://images.unsplash.com/photo-1764670085286-55cd79507a72?w=800&q=80',
                     'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80',
                     'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80',
                 ],

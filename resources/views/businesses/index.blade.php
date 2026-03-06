@@ -1,4 +1,4 @@
-<x-layouts.app title="Businesses">
+<x-layouts.app title="Business Directory - Coastal Kenya" metaDescription="Explore the business directory for Kenya's coastal region. Find restaurants, tour operators, shops, services, and verified local businesses across Mombasa, Kwale, Kilifi, and more.">
     <!-- Hero -->
     <section class="relative bg-pwani-900 py-16">
         <div class="absolute inset-0 bg-gradient-to-br from-pwani-900 to-pwani-950"></div>

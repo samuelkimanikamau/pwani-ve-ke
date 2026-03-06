@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'claude' => [
+        'api_key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('CLAUDE_MODEL', 'claude-sonnet-4-20250514'),
+    ],
+
 ];

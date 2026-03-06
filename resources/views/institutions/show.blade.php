@@ -1,4 +1,20 @@
-<x-layouts.app :title="$institution->name">
+@php
+$seoJsonLd = json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'EducationalOrganization',
+    'name' => $institution->name,
+    'description' => Str::limit($institution->description ?? '', 200),
+    'url' => route('institutions.show', $institution),
+    'address' => $institution->county ? ['@type' => 'PostalAddress', 'addressRegion' => $institution->county->name, 'addressCountry' => 'KE'] : null,
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+<x-layouts.app
+    :title="$institution->name . ($institution->county ? ' - ' . $institution->county->name : '')"
+    :metaDescription="Str::limit($institution->description ?? $institution->content, 160)"
+    :ogImage="$institution->image_url ?? null"
+    :jsonLd="$seoJsonLd"
+>
     @php
         $typeBadges = [
             'school' => 'bg-blue-100 text-blue-800',

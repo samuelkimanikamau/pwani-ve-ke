@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Accommodations\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Accommodations\AccommodationResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditAccommodation extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('accommodation'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

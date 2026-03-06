@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Institutions\Pages;
 
+use App\Filament\Actions\AiGenerateContentAction;
 use App\Filament\Resources\Institutions\InstitutionResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
@@ -16,6 +17,8 @@ class EditInstitution extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            AiGenerateContentAction::make()
+                ->resourceType('institution'),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

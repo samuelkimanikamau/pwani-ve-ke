@@ -1,4 +1,4 @@
-<x-layouts.app title="Government Services">
+<x-layouts.app title="Government Services - Coastal Kenya" metaDescription="Access government services across Kenya's coastal counties. Find county government offices, healthcare services, emergency contacts, and public administration resources.">
     <!-- Hero -->
     <section class="relative bg-pwani-900 py-16">
         <div class="absolute inset-0 bg-gradient-to-br from-pwani-900 to-pwani-950"></div>

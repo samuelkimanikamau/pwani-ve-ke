@@ -53,6 +53,10 @@
                 <a href="{{ url('/businesses') }}" class="text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">Businesses</a>
                 <a href="{{ url('/services') }}" class="text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
                 <a href="{{ url('/articles') }}" class="text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">Articles</a>
+                <a href="{{ url('/trip-planner') }}" class="text-teal-300 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium transition-colors inline-flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                    Trip Planner
+                </a>
             </div>
 
             <!-- Mobile menu button -->
@@ -99,6 +103,10 @@
             <a href="{{ url('/businesses') }}" class="block text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium">Businesses</a>
             <a href="{{ url('/services') }}" class="block text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium">Services</a>
             <a href="{{ url('/articles') }}" class="block text-pwani-100 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium">Articles</a>
+            <a href="{{ url('/trip-planner') }}" class="flex items-center gap-1 text-teal-300 hover:text-white hover:bg-pwani-800 px-3 py-2 rounded-md text-sm font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                Trip Planner
+            </a>
         </div>
     </nav>
 </header>

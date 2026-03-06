@@ -1,4 +1,4 @@
-<x-layouts.app title="Search">
+<x-layouts.app title="Search" metaDescription="Search for attractions, accommodations, businesses, and articles across Kenya's coastal region." robots="noindex, follow">
     <x-hero title="Search" subtitle="Find attractions, businesses, accommodations, and articles across the Pwani region">
         <div class="mt-6 max-w-xl">
             <form action="{{ route('search') }}" method="GET" class="flex rounded-xl bg-white/95 backdrop-blur-sm shadow-lg overflow-hidden">

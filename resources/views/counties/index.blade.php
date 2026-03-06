@@ -1,4 +1,4 @@
-<x-layouts.app title="Counties">
+<x-layouts.app title="Coastal Counties of Kenya" metaDescription="Explore Kenya's six coastal counties: Mombasa, Kwale, Kilifi, Tana River, Lamu, and Taita Taveta. Discover attractions, accommodations, events, and culture in each county.">
     <x-hero title="Coastal Counties" subtitle="Explore six unique counties along Kenya's stunning Indian Ocean coastline" />
 
     <x-breadcrumbs :items="[['label' => 'Counties']]" />

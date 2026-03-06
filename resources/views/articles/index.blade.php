@@ -1,4 +1,4 @@
-<x-layouts.app title="Articles & News">
+<x-layouts.app title="Articles & News - Coastal Kenya" metaDescription="Read travel guides, cultural features, conservation stories, and the latest news from Kenya's six coastal counties. Expert articles about the Swahili coast, wildlife, cuisine, and blue economy.">
     <!-- Hero -->
     <section class="relative bg-pwani-900 py-16">
         <div class="absolute inset-0 bg-gradient-to-br from-pwani-900 to-pwani-950"></div>
